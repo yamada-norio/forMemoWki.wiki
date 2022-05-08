@@ -2,3 +2,4 @@
 * [[VBA]]
 * [[bash]]
 * [[kotlin]]
+* [[PowerShell]]
