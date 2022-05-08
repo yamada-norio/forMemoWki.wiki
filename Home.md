@@ -1,0 +1,1 @@
+# Yamada Norio まとめWiki
