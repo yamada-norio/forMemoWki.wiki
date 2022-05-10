@@ -12,11 +12,13 @@ bandwidth     bytes elapsed
 851184216
 ```
 
+```
 クラス
 
 [math]::Truncate($uploadSpeed * 10) /10
 [math]::Truncate($downloadSpeed * 10)/10
 $hiduke=([datetime]($data.timestamp)).ToString("yyyy/mm/dd hh:mm")
+(aaaa)
 
-
+```
 
