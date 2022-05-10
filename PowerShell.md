@@ -1,9 +1,4 @@
-# PowerShell
-
-
 ## JSON
-
-
 ### ConvertFrom-Json
 ```
 $json=C:\bin\speedtest\speedtest.exe -f json
