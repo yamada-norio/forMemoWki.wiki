@@ -15,4 +15,6 @@ bandwidth     bytes elapsed
 
 クラス
 
+[math]::Truncate($uploadSpeed * 10) /10
+
 
