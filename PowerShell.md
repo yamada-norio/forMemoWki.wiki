@@ -1,3 +1,5 @@
+### 配列の何番目に指定の値があるか
+
 ### 子プロセスIDの取り方
 ```
 $reboot_pid=(Start-Process -PassThru -FilePath $ttpm_bin -ArgumentList "$reboot_ttl $router_ip $router_name $router_login_name $router_password $ttl_macro_log")
