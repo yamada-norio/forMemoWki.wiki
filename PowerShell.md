@@ -1,3 +1,15 @@
+### 子プロセスIDの取り方
+```
+$reboot_pid=(Start-Process -PassThru -FilePath $ttpm_bin -ArgumentList "$reboot_ttl $router_ip $router_name $router_login_name $router_password $ttl_macro_log")
+sleep 5
+#-PassThruすると起動を待たないので注意。
+$hoge=$reboot_pid.Id
+
+#ParentProcessId=に直接突っ込めない
+$moge=(Get-CimInstance Win32_Process -Filter "ParentProcessId=$hoge").ProcessId
+Stop-Process -id $moge
+```
+
 ## JSON
 ### ConvertFrom-Json
 ```
