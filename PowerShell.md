@@ -38,3 +38,6 @@ $hiduke=([datetime]($data.timestamp)).ToString("yyyy/mm/dd hh:mm")
 
 
 powershell -NoProfile -ExecutionPolicy unrestricted -command "Start-Process -Verb runas -FilePath powershell.exe -ArgumentList '-command remove-item C:\Users\Public\Desktop\test'"
+
+
+([string](adb.exe shell service call iphonesubinfo $a  | Select-String -Pattern "'" | ForEach-Object{($_ -split "'")[1]}).replace(".","")).Replace(" ","")
