@@ -75,3 +75,45 @@ Cells(行,列)
 
 ```
 
+### VBAからps1実行して任意の値を返す。
+
+'変数の宣言を必須
+Option Explicit
+
+Sub sample()
+    
+    Const START_ROW As Long = 2
+    
+    Dim psFile As String
+    Dim psCommand As String
+    Dim wsh As Object
+    Dim execObj As Object
+    Dim psCommandResult As String
+    
+    '実行するPower Shellのコマンドレットを指定
+    psCommand = "(Invoke-WebRequest -Uri 'https://www.yahoo.co.jp/').StatusCode"
+    psFile = "C:\Temp\test.ps1"
+
+    Set wsh = CreateObject("WScript.Shell")
+    
+    'Power Shellのコマンドレットを実行
+    'Set execObj = wsh.exec("powershell -NoProfile -ExecutionPolicy Unrestricted " & psCommand)
+    'Set execObj = wsh.exec("powershell -NoProfile -ExecutionPolicy Unrestricted " & psFile)
+    Set execObj = wsh.exec("powershell -NoProfile -ExecutionPolicy Unrestricted " & psFile)
+
+    'Power Shellのコマンドレットの実行結果を取得
+    psCommandResult = execObj.stdOut.ReadAll
+    
+    'Power Shellのコマンドレットの実行結果を表示
+    MsgBox psCommandResult
+    
+    '後片付け
+    Set execObj = Nothing
+    Set wsh = Nothing
+    
+End Sub
+
+
+ $a=([string](C:\bin\platform-tools\adb.exe shell service call iphonesubinfo 1  | Select-String -Pattern "'" | ForEach-Object{($_ -split "'")[1]}).replace(".","")).Replace(" ","")
+
+echo  $a
