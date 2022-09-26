@@ -117,3 +117,6 @@ End Sub
  $a=([string](C:\bin\platform-tools\adb.exe shell service call iphonesubinfo 1  | Select-String -Pattern "'" | ForEach-Object{($_ -split "'")[1]}).replace(".","")).Replace(" ","")
 
 echo  $a
+
+
+http://www.zjiang.com/en/init.php/product/main?id=18
