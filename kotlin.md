@@ -42,7 +42,7 @@ soundPlayer.play(this, R.raw.seikai)
 
 ### sharedPreferences 基本的な使い方
 
-```
+```Kotlin
         //メソッド呼び出し
         val sharedPreferences = getSharedPreferences("my_prefs", Context.MODE_PRIVATE)
 
