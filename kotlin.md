@@ -59,7 +59,7 @@ soundPlayer.play(this, R.raw.seikai)
 
 Androidで画面をスワイプしてSubActivityを呼び出すClassの例を以下に示します。このコードでは、引数で指定された距離以上、画面を上にスワイプするとSubActivityが呼び出されます。言語はKotlinです。
 
-Copy code
+```Kotlin
 class MainActivity : AppCompatActivity() {
     // スワイプする距離
     private var swipeDistance = 100
@@ -87,3 +87,4 @@ class MainActivity : AppCompatActivity() {
         swipeDistance = distance
     }
 }
+```
