@@ -55,3 +55,35 @@ soundPlayer.play(this, R.raw.seikai)
         val mySetting = sharedPreferences.getString("my_setting", "default_value")
 
 ```
+
+
+Androidで画面をスワイプしてSubActivityを呼び出すClassの例を以下に示します。このコードでは、引数で指定された距離以上、画面を上にスワイプするとSubActivityが呼び出されます。言語はKotlinです。
+
+Copy code
+class MainActivity : AppCompatActivity() {
+    // スワイプする距離
+    private var swipeDistance = 100
+
+    // SubActivityを呼び出すためのIntent
+    private val subActivityIntent = Intent(this, SubActivity::class.java)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        // 画面をスワイプしたときの処理
+        main_layout.setOnTouchListener { _, event ->
+            // 画面を上にスワイプしたかどうかを判定する
+            if (event.action == MotionEvent.ACTION_UP && event.rawY < swipeDistance) {
+                // SubActivityを呼び出す
+                startActivity(subActivityIntent)
+            }
+            return@setOnTouchListener true
+        }
+    }
+
+    // スワイプする距離を設定する関数
+    fun setSwipeDistance(distance: Int) {
+        swipeDistance = distance
+    }
+}
