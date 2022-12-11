@@ -88,3 +88,54 @@ class MainActivity : AppCompatActivity() {
     }
 }
 ```
+
+### 親Classから継承する
+```kotlin
+package com.example.codematchchecker
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.ImageView
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    lateinit var imageView: ImageView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        // setContentViewが呼び出された後に、findViewByIdを実行します。
+        imageView = findViewById(R.id.imageView)
+
+        val myClass = MyClass()
+        myClass.func1(this)
+    }
+}
+
+// MyClassとMySubActivityの中で、ImageViewを使用します。
+class MyClass {
+    fun func1(activity: MainActivity) {
+        // ImageViewを使用します。
+        activity.imageView.setImageResource(R.drawable.ok)
+    }
+
+    fun func2(activity: MainActivity) {
+        // ImageViewを使用します。
+        activity.imageView.setImageResource(R.drawable.ng)
+    }
+}
+
+class MySubActivity : Activity() {
+    fun func1(activity: MainActivity) {
+        // ImageViewを使用します。
+        activity.imageView.setImageResource(R.drawable.ok)
+    }
+
+    fun func2(activity: MainActivity) {
+        // ImageViewを使用します。
+        activity.imageView.setImageResource(R.drawable.ng)
+    }
+}
+
+```
