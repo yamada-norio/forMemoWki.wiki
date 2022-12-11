@@ -129,3 +129,9 @@ class MySubActivity : Activity() {
   }
 }
 ```
+
+### 別のActivityを開く
+```kotlin
+val subActivityIntent = Intent(this, SubActivity::class.java)
+startActivity(subActivityIntent)
+```
