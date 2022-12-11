@@ -91,51 +91,41 @@ class MainActivity : AppCompatActivity() {
 
 ### 親Classから継承する
 ```kotlin
-package com.example.codematchchecker
-
-import android.app.Activity
-import android.os.Bundle
-import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
-
+// MainActivityの中で、ImageViewを宣言します。
 class MainActivity : AppCompatActivity() {
-    lateinit var imageView: ImageView
+  lateinit var imageView: ImageView
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+  override fun onCreate(savedInstanceState: Bundle?) {
+    super.onCreate(savedInstanceState)
+    setContentView(R.layout.activity_main)
 
-        // setContentViewが呼び出された後に、findViewByIdを実行します。
-        imageView = findViewById(R.id.imageView)
-
-        val myClass = MyClass()
-        myClass.func1(this)
-    }
+    // setContentViewが呼び出された後に、findViewByIdを実行します。
+    imageView = findViewById(R.id.topImage)
+  }
 }
 
 // MyClassとMySubActivityの中で、ImageViewを使用します。
 class MyClass {
-    fun func1(activity: MainActivity) {
-        // ImageViewを使用します。
-        activity.imageView.setImageResource(R.drawable.ok)
-    }
+  fun func1(activity: MainActivity) {
+    // ImageViewを使用します。
+    activity.imageView.setImageResource(R.drawable.image1)
+  }
 
-    fun func2(activity: MainActivity) {
-        // ImageViewを使用します。
-        activity.imageView.setImageResource(R.drawable.ng)
-    }
+  fun func2(activity: MainActivity) {
+    // ImageViewを使用します。
+    activity.imageView.setImageResource(R.drawable.image2)
+  }
 }
 
 class MySubActivity : Activity() {
-    fun func1(activity: MainActivity) {
-        // ImageViewを使用します。
-        activity.imageView.setImageResource(R.drawable.ok)
-    }
+  fun func1(activity: MainActivity) {
+    // ImageViewを使用します。
+    activity.imageView.setImageResource(R.drawable.image1)
+  }
 
-    fun func2(activity: MainActivity) {
-        // ImageViewを使用します。
-        activity.imageView.setImageResource(R.drawable.ng)
-    }
+  fun func2(activity: MainActivity) {
+    // ImageViewを使用します。
+    activity.imageView.setImageResource(R.drawable.image2)
+  }
 }
-
 ```
