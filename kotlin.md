@@ -172,3 +172,11 @@ eventがnullではなく、event.actionがKeyEvent.ACTION_DOWNであり、event.
 上記のいずれも当てはまらない場合、falseを返します。
 Enterキーが押されたときの処理は、onEditorActionメソッド内で記述します。上記の例では、Enterキーが押されたときにtrueを返すようにしています。
 
+###v, actionId, eventのそれぞれの意味を教えてください。
+
+OnEditorActionListenerのonEditorActionメソッドには3つの引数があります。
+
+v: このリスナーが設定されたViewです。この場合は、EditTextのインスタンスが渡されます。
+actionId: 物理キーボードのEnterキーが押されたときに、IMEが割り当てるアクションのIDです。この値は、EditorInfoクラスに定義されている定数です。IME_ACTION_SEARCHやIME_ACTION_DONEなどがあります。
+event: キーが押されたときのKeyEventオブジェクトです。このオブジェクトには、キーが押されたときの詳細な情報が含まれます。
+OnEditorActionListenerのonEditorActionメソッドでは、この3つの引数を使用して、物理キーボードのEnterキーが押されたかどうかを判定します。
