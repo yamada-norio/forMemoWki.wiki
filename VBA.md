@@ -120,3 +120,39 @@ echo  $a
 
 
 http://www.zjiang.com/en/init.php/product/main?id=18
+
+
+
+### 縦のRangeを二次元配列に収めて、それを横の1次元配列に変換。
+```
+Sub test()
+
+Dim arr2d As Variant
+Dim arr1d() As Variant
+Dim i As Long, j As Long, k As Long
+Dim str As String
+
+' arr2dに適切な値を割り当てる
+arr2d = Range(Cells(1, 1), Cells(5, 1))
+
+' arr1dのサイズを計算
+ReDim arr1d(1 To UBound(arr2d, 1) * UBound(arr2d, 2))
+
+' arr2dを一次元配列に変換
+k = 1
+For i = LBound(arr2d, 1) To UBound(arr2d, 1)
+    For j = LBound(arr2d, 2) To UBound(arr2d, 2)
+        arr1d(k) = arr2d(i, j)
+        k = k + 1
+    Next j
+Next i
+
+' arr1d内のすべての値をカンマで区切って結合
+str = Join(arr1d, ",")
+
+Range("B1").Value = str
+
+End Sub
+
+
+```
