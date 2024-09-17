@@ -3,3 +3,4 @@
 * [[bash]]
 * [[kotlin]]
 * [[PowerShell]]
+* [[Python]]
