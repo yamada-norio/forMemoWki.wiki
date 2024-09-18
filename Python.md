@@ -20,3 +20,9 @@ for k in p:
 
 
 ```
+
+```python
+# 横5 x 縦10の配列を作る
+lists = [[0] * 5 for i in range(10)] # ただし件数増えるとめちゃくちゃ遅い
+schedules = np.zeros((5, 10), dtype=int).tolist() # ただし件数増えるとめちゃくちゃメモリ使う
+```
