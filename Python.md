@@ -1,12 +1,11 @@
 ## for内包表記
 
-```python
 ### 基本形
+```python
 i for in range(10) if i % 2 == 1
-
+```
 ### 応用
 
-```
 ## AtCoder用メモ
 
 ### 累積和
