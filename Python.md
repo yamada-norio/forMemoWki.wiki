@@ -12,8 +12,18 @@ i for in range(10) if i % 2 == 1
 
 ```python
 A = [x /2 for x in A if x % 2 == 0]
-# もし、Aから取り出した要素xを2で割ったあまりが0の場合、xを2で割って、Aに追加する
+
+# リスト内包表記
+a = [i for i in range(10) if i % 2 == 1]
+print(a)  # [1, 3, 5, 7, 9]（すでに全て生成されているリスト）
+
+# ジェネレータ式
+a = (i for i in range(10) if i % 2 == 1)
+print(a)  # <generator object <genexpr> at 0x...>（ジェネレータオブジェクト）
+print(list(a))  # [1, 3, 5, 7, 9]（ループやlist()で要素を取得）
+print(list(a))  # [] （一度使うと空になる）
 ```
+
 
 ### 応用
 
