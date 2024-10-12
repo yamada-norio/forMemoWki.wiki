@@ -2,18 +2,19 @@
 ```python
 a = all(a % 2 == 0 for a in A)
 ```
-## リスト内包表記()
-```python
-A = [x /2 for x in A if x % 2 == 0]
-# もし、Aから取り出した要素xを2で割ったあまりが0の場合、xを2で割って、Aに追加する
-```
 
-## for内包表記
+## リスト内包表記
 
 ### 基本形
 ```python
 i for in range(10) if i % 2 == 1
 ```
+
+```python
+A = [x /2 for x in A if x % 2 == 0]
+# もし、Aから取り出した要素xを2で割ったあまりが0の場合、xを2で割って、Aに追加する
+```
+
 ### 応用
 
 ## AtCoder用メモ
