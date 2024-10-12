@@ -1,3 +1,33 @@
+# 典型的な書き方
+## 単一行の入力をリストにする
+```python
+nums = list(map(int, input().split()))
+```
+
+## 複数行の入力がある場合
+```python
+for i in range(a):
+    nums = list(map(int, input().split()))
+    b.append(nums)
+```
+
+## 2点を斜め移動する
+```python
+# (a,b)(c,d)を移動する場合
+import math
+distance = math.aqrt(a - c) ** 2 + (b - d) ** 2
+```
+
+```python
+for i in range(a):
+    nums = list(map(int, input().split()))
+    b.append(nums)
+```
+
+
+
+
+
 # AtCoder Beginner Contest 374
 
 ```python
