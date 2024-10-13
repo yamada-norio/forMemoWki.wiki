@@ -8,7 +8,7 @@ nums = list(map(int, input().split()))
 ```python
 for i in range(a):
     nums = list(map(int, input().split()))
-    b.append(nums)
+    b.append(nums)＃＃
 ```
 
 ## 2点を斜め移動する
@@ -24,6 +24,15 @@ for i in range(a):
     b.append(nums)
 ```
 
+## 累積和
+```python
+lst = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ruisekiwa = [0] * (10 + 1)
+
+for i in range(1, 10 + 1):
+    ruisekiwa[i] = lst[i - 1] + ruisekiwa[i - 1]
+    print(ruisekiwa)
+```
 
 
 
