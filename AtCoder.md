@@ -8,21 +8,26 @@ nums = list(map(int, input().split()))
 ```python
 for i in range(a):
     nums = list(map(int, input().split()))
-    b.append(nums)＃＃
+    b.append(nums)
 ```
+
 
 ## 2点を斜め移動する
 ```python
 # (a,b)(c,d)を移動する場合
 import math
-distance = math.aqrt(a - c) ** 2 + (b - d) ** 2
+
+a = 0
+b = 0
+c = 20
+d = 50
+
+distance = math.sqrt((a - c) ** 2 + (b - d) ** 2)
+print(distance)
+
+
 ```
 
-```python
-for i in range(a):
-    nums = list(map(int, input().split()))
-    b.append(nums)
-```
 
 ## 累積和
 ```python
