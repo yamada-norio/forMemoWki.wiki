@@ -1,14 +1,14 @@
 ## 分岐
 
 ### IF
-```
+```vba
 If char < 0 Then
 Else
 End If
 ```
 
 ### case
-```
+```vba
 num as Long
 
 Select Case num
@@ -24,7 +24,7 @@ End Select
 ### 繰り返し
 #### for 
 
-```
+```vba
 For i = 0 To 10
 
 
@@ -36,7 +36,7 @@ Next i
 
 ### 宣言
 
-```
+```vba
 # 基本
 Dim a(8) As String 
 
@@ -53,7 +53,7 @@ ReDim a(youso)
 ```
 
 ## 変数
-```
+```vba
 Dim baseSheet As Worksheet
 Dim targetSheet As Worksheet
 
@@ -62,7 +62,7 @@ Set targetSheet = Worksheets("sheet2")
 ```
 
 ### 関数
-```
+```vba
 Function funcName(yousoNum As Long, lineNumber As Long)
 call funcName(1,2)
 ```
@@ -70,13 +70,13 @@ call funcName(1,2)
 
 
 ### その他
-```
+```vba
 Cells(行,列)
 
 ```
 
 ### VBAからps1実行して任意の値を返す。
-
+```vba
 '変数の宣言を必須
 Option Explicit
 
@@ -112,14 +112,13 @@ Sub sample()
     Set wsh = Nothing
     
 End Sub
-
-
- $a=([string](C:\bin\platform-tools\adb.exe shell service call iphonesubinfo 1  | Select-String -Pattern "'" | ForEach-Object{($_ -split "'")[1]}).replace(".","")).Replace(" ","")
-
+```
+### 上記でとる場合標準出力に出す
+```powershell
+$a=([string](C:\bin\platform-tools\adb.exe shell service call iphonesubinfo 1  | Select-String -Pattern "'" | ForEach-Object{($_ -split "'")[1]}).replace(".","")).Replace(" ","")
 echo  $a
+```
 
-
-http://www.zjiang.com/en/init.php/product/main?id=18
 
 
 
