@@ -1,5 +1,49 @@
 # kotlin
 
+### null値非許容型変数の宣言時に
+
+```kotlin
+# null非許容型変数にnullは入らない
+var favoAct: String = null
+
+# こうするとnullが入る
+var favoAct?: String = null
+
+# でもプロパティは呼び出せない
+var favoAct: String? = null
+println(favoAct.length)
+
+# こうすると呼び出せる(セーフコール演算子)
+# 値がnullの場合、nullが返る
+var favoAct: String? = null
+println(favoAct?.length)
+
+# こうすると呼び出せる(アサーション演算子)
+# 値がnullの場合、ﾇﾙﾎﾟが返る
+var favoAct: String? = null
+println(favoAct!!.length)
+
+# こうすると呼び出せる(エルビス演算子)?:
+var favoAct: String? = null
+println(favoAct?.length ?: 0)
+
+# これはダメな模様
+var favoAct: String? = null
+println(favoAct?)
+
+# これはいける
+var favoAct: String? = "Elvis"
+println(favoAct ?: 0)
+
+# if式も使える
+fun main() {
+    val favoAct: String? = "Sandra Oh"
+    val lengthOfName = if(favoAct != null) {favoAct.length} else {0}
+    println(lengthOfName)
+}
+```
+
+
 
 ### if
 ```kotlin
