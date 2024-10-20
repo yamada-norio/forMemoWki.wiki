@@ -1,5 +1,67 @@
 # kotlin
 
+
+### if
+```kotlin
+fun main() {
+    val trafficLightColor = "Black"
+
+    if (trafficLightColor == "Red") {
+        println("Stop")
+    } else if (trafficLightColor == "Green") {
+        println("Go")
+    } else {
+        println("Invalid traffic-light color")
+    }
+
+}
+```
+
+### when
+```kotlin
+fun main() {
+    val trafficLightColor = "Yellow"
+
+    when (trafficLightColor) {
+        "Red" -> println("Stop")
+        "Yellow" -> println("Slow")
+        "Green" -> println("Go")
+        else -> println("Invalid traffic-light color")
+    }
+}
+
+```
+
+### ifを式として使う
+```kotlin
+fun main() {
+    val trafficLightColor = "Black"
+
+    val message =
+      if (trafficLightColor == "Red") "Stop"
+      else if (trafficLightColor == "Yellow") "Slow"
+      else if (trafficLightColor == "Green") "Go"
+      else "Invalid traffic-light color"
+
+    println(message)
+}
+```
+
+## whenを式として使う 
+```kotlin
+fun main() {
+    val trafficLightColor = "Amber"
+
+    val message = when(trafficLightColor) {
+        "Red" -> "Stop"
+        else -> "Invalid traffic-light color"
+    }
+    println(message)
+}
+
+```
+
+
 ## 
 
 ```kotlin
