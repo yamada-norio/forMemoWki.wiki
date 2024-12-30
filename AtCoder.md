@@ -1,5 +1,25 @@
 # 典型的な書き方
 
+## 以上以下、条件指定して、indexを返す
+```python
+import numpy as np
+lst = list(range(1,10))
+print(lst)
+# [1, 2, 3, 4, 5, 6, 7, 8, 9]
+lst = np.array(lst)
+condition = lst > 5
+idx = np.where(condition)[0][0]
+print(idx)
+# 5
+```
+
+
+## 二次元配列をzipする書き方
+```python
+a = [x for x in zip(*lst_sorted)]
+```
+
+
 ## 二次元配列の、要素のN番目の要素で並び替える
 ```python
 li = [[1,4,3],[2,3,4],[3,4,5],[4,5,6],[2,3,4],[1,5,3],[2,3,4],[5,6,7]]
