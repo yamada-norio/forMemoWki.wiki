@@ -1,4 +1,15 @@
 # 典型的な書き方
+
+## 二次元配列の、要素のN番目の要素で並び替える
+```python
+li = [[1,4,3],[2,3,4],[3,4,5],[4,5,6],[2,3,4],[1,5,3],[2,3,4],[5,6,7]]
+li = sorted(li, reverse=False, key=lambda x: x[0])  #[1]に注目してソート
+print(li)
+
+
+```
+
+
 ## 単一行の入力をリストにする
 ```python
 nums = list(map(int, input().split()))
