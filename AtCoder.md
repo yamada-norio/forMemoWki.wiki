@@ -1,5 +1,27 @@
 # 典型的な書き方
 
+## 配列の中身をカウントして辞書形式で出力する。
+```python
+import numpy as np
+
+lst = [2, 2, 4, 3, 4, 1, 2, 4, 5, 5, 4, 4, 2, 1, 3, 2, 2, 4, 5, 1]
+uniq, count = np.unique(lst, return_counts=True)
+count_dict = dict(zip(uniq, count))
+
+# 普通の辞書と同じように扱える
+for key, value in count_dict.items():
+    print(key, value)
+
+# 中の値をnp.int64形式→intに変える
+count_dict = {int(key): int(value) for key, value in zip(uniq, count)}
+
+# 変えても扱いはあんまりかわんない
+for key, value in count_dict.items():
+    print(key, value)
+
+
+```
+
 ## 以上以下、条件指定して、indexを返す
 ```python
 import numpy as np
