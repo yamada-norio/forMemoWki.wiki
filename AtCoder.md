@@ -1,5 +1,40 @@
 # 典型的な書き方
 
+## 期待通りの型の値が入らないよ警告に対処する(配列にヒントを与える)
+```python
+import union
+sorted_V: list[Union[int, float]] = sorted(V, reverse=False)
+```
+## リスト内包表記
+```python
+
+# https://chatgpt.com/c/6774d88d-fe4c-8002-85cb-b9c74daf32dd
+
+# 1以上の不定回数の入力がある場合のリスト内包表記[[1,2,3]]となることをよける
+# 数字の場合
+lst = list(map(int,input().split())) if M == 1 else [list(map(int,input().split())) for _ in range(M)]
+
+# 文字の場合
+lst = input().split() if M == 1 else [input().split() for _ in range(M)]
+
+# このコードと等価
+if M == 1:
+    lst = input().split()
+else:
+    lst = [input().split() for _ in range(M)]
+
+
+# 複数行の入力からフラットなリストを作る
+lst = [item for _ in range(M) for item in input().split()]
+
+# 二次元リストとして入れる
+lst = [list(input().split()) for item in range(N)]
+
+
+
+
+```
+
 ## 配列の中身をカウントして辞書形式で出力する。
 ```python
 import numpy as np
